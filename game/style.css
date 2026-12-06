@@ -10,6 +10,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--paper);
@@ -87,7 +89,8 @@ kbd {
 .end { padding: 24px; }
 .final-score { font-size: 40px; font-weight: 700; color: var(--thread); margin: 6px 0; }
 .final-rank { font-size: 20px; margin: 0 0 6px; }
-.final-best { font-size: 17px; margin: 0 0 16px; }
+.final-best { font-size: 17px; margin: 0 0 6px; }
+.final-thread { font-size: 16px; color: var(--accent); margin: 0 0 16px; }
 button {
   font: inherit;
   font-size: 18px;

@@ -11,6 +11,7 @@ export function newGame() {
     letters: boardLetters(BOARDS[0]),
     thread: [],
     used: [],
+    words: [],
     score: 0,
     best: { word: '', points: 0 },
     feedback: { text: 'Type a word, or click tiles in order.', bad: false },
@@ -64,6 +65,7 @@ export function playWord(state, rawWord) {
 
   const points = word.length * multiplier(state);
   state.thread.push({ word, path, points });
+  state.words.push(word);
   state.used.push(...path);
   state.score += points;
   if (points > state.best.points) state.best = { word, points };

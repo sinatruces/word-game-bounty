@@ -61,6 +61,9 @@ export function showEnd(state) {
   document.getElementById('final-best').textContent = state.best.word
     ? `Best word: ${state.best.word} (${state.best.points} points)`
     : 'No word was woven.';
+  document.getElementById('final-thread').textContent = state.words.length
+    ? `Your thread: ${state.words.join(' → ')}`
+    : '';
 }
 
 export function showStage() {
