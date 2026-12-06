@@ -1,0 +1,100 @@
+:root {
+  --ink: #1d2433;
+  --paper: #f6f1e7;
+  --tile: #fffdf8;
+  --edge: #d8cdb8;
+  --thread: #c2452d;
+  --accent: #2f6f6b;
+  --bad: #9c2f2f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.masthead { padding: 18px 24px 6px; }
+.masthead h1 { margin: 0; font-size: 34px; letter-spacing: 1px; }
+.tagline { margin: 4px 0 0; color: var(--accent); font-size: 17px; }
+
+.stage {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  padding: 12px 24px 24px;
+}
+
+.board-wrap { flex: 0 0 auto; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 78px);
+  grid-template-rows: repeat(4, 78px);
+  gap: 8px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tile);
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  font-size: 34px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tile.used { border-color: var(--thread); color: var(--thread); }
+.tile.cursor { background: #ffe9d6; border-color: var(--thread); }
+.tile.next { box-shadow: 0 0 0 4px rgba(194, 69, 45, 0.25); }
+.tile.dead { opacity: 0.45; }
+
+.prompt { margin: 14px 0 4px; font-size: 18px; min-height: 24px; }
+.feedback { margin: 0; font-size: 17px; min-height: 24px; color: var(--accent); }
+.feedback.bad { color: var(--bad); }
+
+.panel {
+  flex: 1 1 320px;
+  max-width: 420px;
+  background: #fffdf8;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.panel h2 { margin: 0 0 8px; font-size: 21px; }
+.panel h3 { margin: 14px 0 6px; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+.rules, .controls { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.45; }
+.controls { list-style: none; padding-left: 0; }
+.score { margin: 0; font-size: 34px; font-weight: 700; color: var(--thread); }
+.thread { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
+
+kbd {
+  background: #efe7d8;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.end { padding: 24px; }
+.final-score { font-size: 40px; font-weight: 700; color: var(--thread); margin: 6px 0; }
+.final-rank { font-size: 20px; margin: 0 0 6px; }
+.final-best { font-size: 17px; margin: 0 0 16px; }
+button {
+  font: inherit;
+  font-size: 18px;
+  padding: 10px 22px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
